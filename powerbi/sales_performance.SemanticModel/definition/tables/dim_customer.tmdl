@@ -1,0 +1,217 @@
+table dim_customer
+	lineageTag: 037c8618-5130-4468-982b-11c494f80ec5
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2b02230f-1c8b-4adb-90e4-28d6fd6d69aa
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_acct_num
+		dataType: string
+		lineageTag: 2eedde8f-c6f6-43a4-884d-ce600a36b548
+		summarizeBy: none
+		sourceColumn: customer_acct_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 548f41af-06ad-4954-bac0-c42ba837c59f
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 55040069-a341-46df-9b24-c30dfc3263f1
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 625d8c93-4bf8-4455-80a5-dce1e2fac155
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_address
+		dataType: string
+		lineageTag: cf4283cd-a8c9-4077-bc4e-eb1f15918cb8
+		summarizeBy: none
+		sourceColumn: customer_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 04824e1e-837b-4ef3-bbed-2d4f076ad8ca
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state_province
+		dataType: string
+		lineageTag: 75e8cba8-3984-415a-bebf-1177594cc2db
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: customer_state_province
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_postal_code
+		dataType: string
+		lineageTag: 89219603-b822-4fee-b0c0-c3bac2403aed
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: customer_postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_country
+		dataType: string
+		lineageTag: d064963e-0402-42dc-af47-f88601255962
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: customer_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f8369042-08f7-40ec-9d2d-352790623357
+		summarizeBy: none
+		sourceColumn: birthdate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column marital_status
+		dataType: string
+		lineageTag: bcc54feb-c422-4fb6-bea6-3fe5def55e5e
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearly_income
+		dataType: string
+		lineageTag: 72241f43-14d4-42e3-afd7-ae576cc8fac5
+		summarizeBy: none
+		sourceColumn: yearly_income
+		sortByColumn: yearly_income_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearly_income_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b43fd47-a49c-4b31-9c1a-b7249ff6140a
+		summarizeBy: none
+		sourceColumn: yearly_income_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 09d9a384-ecf3-4d18-9146-c6e4b39c6794
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_children
+		dataType: int64
+		formatString: 0
+		lineageTag: a940b593-6a3e-44b1-9c9b-17418692c96c
+		summarizeBy: none
+		sourceColumn: total_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_children_at_home
+		dataType: int64
+		formatString: 0
+		lineageTag: da6bf004-6d07-4662-b0ee-7d964ddb4a32
+		summarizeBy: none
+		sourceColumn: num_children_at_home
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_children
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 59a86af7-fe34-4681-8eb6-b4e36a05834c
+		summarizeBy: none
+		sourceColumn: has_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column education
+		dataType: string
+		lineageTag: 79f2791c-4fc9-41cf-ab0e-03000194ee17
+		summarizeBy: none
+		sourceColumn: education
+
+		annotation SummarizationSetBy = Automatic
+
+	column acct_open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6ba4824c-b4e4-488e-9884-3f39566a2246
+		summarizeBy: none
+		sourceColumn: acct_open_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column member_card
+		dataType: string
+		lineageTag: 8e4e47fa-cd70-4902-82c7-e03edbba0ea7
+		summarizeBy: none
+		sourceColumn: member_card
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation
+		dataType: string
+		lineageTag: 2fd529c7-845e-4ecb-a5be-a2b68ccffe3f
+		summarizeBy: none
+		sourceColumn: occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column homeowner
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 15faf7dd-08aa-4021-ba90-ecbffb720c6f
+		summarizeBy: none
+		sourceColumn: homeowner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'maven_market dim_customer' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "maven_market"),
+				    maven_market_dim_customer = Source{[Schema="maven_market",Item="dim_customer"]}[Data]
+				in
+				    maven_market_dim_customer
+
+	annotation PBI_ResultType = Table
+

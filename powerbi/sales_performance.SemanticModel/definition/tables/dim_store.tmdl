@@ -1,0 +1,153 @@
+table dim_store
+	lineageTag: 4d4ee585-9818-4feb-b663-7fd7b4c898f7
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1b80167-b89a-4f6c-ac95-371ff93b7ccf
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3b63a90-aa95-4b0e-8f37-1913738fb506
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 97fd3ac8-59ab-4487-a686-b85908c5b470
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: dd89a616-c4ee-4307-93da-d31534fa2eb1
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_street_address
+		dataType: string
+		lineageTag: f0bb80ad-e9c4-4aa9-af02-b817058e3fa9
+		summarizeBy: none
+		sourceColumn: store_street_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_city
+		dataType: string
+		lineageTag: e37f6cc5-46ac-453c-a3bf-92b63b9db416
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: store_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_state
+		dataType: string
+		lineageTag: 2c961b1a-e5bd-409f-a872-f599cd316a06
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: store_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_country
+		dataType: string
+		lineageTag: b38ca763-6b25-4b61-a244-eba93b266ee9
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: store_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_phone
+		dataType: string
+		lineageTag: d737ee61-40bb-408c-af61-e4c48f221b90
+		summarizeBy: none
+		sourceColumn: store_phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_opened_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3779130b-ab3e-4660-baeb-ccf91a4ce649
+		summarizeBy: none
+		sourceColumn: first_opened_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_remodel_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa3b9cbc-d412-47fc-9340-b877fe47bf00
+		summarizeBy: none
+		sourceColumn: last_remodel_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_sqft
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cdb03be-2447-420c-9490-e110552762f3
+		summarizeBy: none
+		sourceColumn: total_sqft
+
+		annotation SummarizationSetBy = Automatic
+
+	column grocery_sqft
+		dataType: int64
+		formatString: 0
+		lineageTag: 05ac0b15-4dbf-48af-b624-3f5995bd85c0
+		summarizeBy: none
+		sourceColumn: grocery_sqft
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_sale_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 470942e2-d46c-496d-8f70-9b49f64cb1bc
+		summarizeBy: none
+		sourceColumn: first_sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_comparable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fb19ac78-abf5-42cd-918d-a8376e37de98
+		summarizeBy: none
+		sourceColumn: is_comparable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'maven_market dim_store' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "maven_market"),
+				    maven_market_dim_store = Source{[Schema="maven_market",Item="dim_store"]}[Data]
+				in
+				    maven_market_dim_store
+
+	annotation PBI_ResultType = Table
+

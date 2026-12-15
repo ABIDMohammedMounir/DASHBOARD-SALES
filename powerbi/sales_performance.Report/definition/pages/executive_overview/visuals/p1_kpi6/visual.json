@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p1_kpi6",
+  "position": {
+    "x": 1060,
+    "y": 80,
+    "z": 2,
+    "height": 110,
+    "width": 198,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Évolution CA comparable %"
+                }
+              },
+              "queryRef": "fact_sales.Évolution CA comparable %",
+              "nativeQueryRef": "Évolution CA comparable %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

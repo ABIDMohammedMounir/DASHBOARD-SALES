@@ -1,0 +1,33 @@
+
+# Environnement virtuel Python
+.venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Fichiers du rapport Maven Market original
+*.pbix
+*.pdf
+
+# Mon rapport Power BI, lui, est versionné
+!powerbi/*.pbix
+
+# Sorties générées par l'ETL
+logs/
+data/processed/
+
+# Tests
+.pytest_cache/
+
+# Fichiers locaux du projet Power BI (cache et réglages perso)
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
+
+# Réglages de mon éditeur
+.vscode/

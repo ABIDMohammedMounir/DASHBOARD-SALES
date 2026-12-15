@@ -1,0 +1,40 @@
+table dim_region
+	lineageTag: 8a1bafa5-4b15-4520-a7b5-0c3e53673ba2
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c4265a52-b69f-4f23-bc79-991d0004a7df
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_district
+		dataType: string
+		lineageTag: d8c55d43-7dc1-46af-9a39-9a6833c491a6
+		summarizeBy: none
+		sourceColumn: sales_district
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_region
+		dataType: string
+		lineageTag: a5f755de-ac56-47ec-b918-741a1972e5ad
+		summarizeBy: none
+		sourceColumn: sales_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'maven_market dim_region' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "maven_market"),
+				    maven_market_dim_region = Source{[Schema="maven_market",Item="dim_region"]}[Data]
+				in
+				    maven_market_dim_region
+
+	annotation PBI_ResultType = Table
+

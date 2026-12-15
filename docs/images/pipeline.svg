@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="960" height="250" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AA5B1"/></marker></defs>
+<path d="M190,110.0 L236,110.0" fill="none" stroke="#9AA5B1" stroke-width="2" marker-end="url(#a)"/>
+<path d="M410,110.0 L456,110.0" fill="none" stroke="#9AA5B1" stroke-width="2" marker-end="url(#a)"/>
+<path d="M630,110.0 L675,110.0 L675,60.0 L716,60.0" fill="none" stroke="#9AA5B1" stroke-width="2" marker-end="url(#a)"/>
+<path d="M630,110.0 L675,110.0 L675,185.0 L716,185.0" fill="none" stroke="#9AA5B1" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="55" width="170" height="110" rx="8" fill="#ffffff" stroke="#3B7A8C" stroke-width="1.5"/>
+<path d="M20,63 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v26 h-170 z" fill="#3B7A8C"/>
+<text x="105.0" y="77" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">CSV</text>
+<text x="105.0" y="113" font-size="13" fill="#1F2933" text-anchor="middle">8 fichiers sources</text>
+<text x="105.0" y="135" font-size="13" fill="#1F2933" text-anchor="middle">Maven Market</text>
+<rect x="240" y="55" width="170" height="110" rx="8" fill="#ffffff" stroke="#1E3A5F" stroke-width="1.5"/>
+<path d="M240,63 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v26 h-170 z" fill="#1E3A5F"/>
+<text x="325.0" y="77" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Python</text>
+<text x="325.0" y="113" font-size="13" fill="#1F2933" text-anchor="middle">ETL avec Pandas</text>
+<text x="325.0" y="135" font-size="13" fill="#1F2933" text-anchor="middle">contrôles + tests</text>
+<rect x="460" y="55" width="170" height="110" rx="8" fill="#ffffff" stroke="#1E3A5F" stroke-width="1.5"/>
+<path d="M460,63 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v26 h-170 z" fill="#1E3A5F"/>
+<text x="545.0" y="77" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">PostgreSQL</text>
+<text x="545.0" y="113" font-size="13" fill="#1F2933" text-anchor="middle">schéma en étoile</text>
+<text x="545.0" y="135" font-size="13" fill="#1F2933" text-anchor="middle">7 tables</text>
+<rect x="720" y="10" width="200" height="100" rx="8" fill="#ffffff" stroke="#3B7A8C" stroke-width="1.5"/>
+<path d="M720,18 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v26 h-200 z" fill="#3B7A8C"/>
+<text x="820.0" y="32" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">SQL</text>
+<text x="820.0" y="68" font-size="13" fill="#1F2933" text-anchor="middle">analyse</text>
+<text x="820.0" y="90" font-size="13" fill="#1F2933" text-anchor="middle">5 requêtes</text>
+<rect x="720" y="135" width="200" height="100" rx="8" fill="#ffffff" stroke="#1E3A5F" stroke-width="1.5"/>
+<path d="M720,143 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v26 h-200 z" fill="#1E3A5F"/>
+<text x="820.0" y="157" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Power BI</text>
+<text x="820.0" y="193" font-size="13" fill="#1F2933" text-anchor="middle">21 mesures DAX</text>
+<text x="820.0" y="215" font-size="13" fill="#1F2933" text-anchor="middle">3 pages</text>
+</svg>

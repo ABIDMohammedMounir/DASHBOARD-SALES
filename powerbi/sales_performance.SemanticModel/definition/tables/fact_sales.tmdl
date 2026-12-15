@@ -1,0 +1,247 @@
+table fact_sales
+	lineageTag: e8ff4e5b-411b-4271-b162-007f25b4eeef
+
+	/// Chiffre d'affaires = quantité × prix de vente
+	measure CA = SUM ( fact_sales[revenue] )
+		formatString: \$#,0
+		displayFolder: Ventes
+		lineageTag: 654f1868-0b8c-4957-a09a-750bdcedb929
+
+	measure Coût = SUM ( fact_sales[cost] )
+		formatString: \$#,0
+		displayFolder: Ventes
+		lineageTag: f31ce025-e232-4d2b-a3e0-05e21525352b
+
+	/// CA - coût
+	measure Marge = SUM ( fact_sales[profit] )
+		formatString: \$#,0
+		displayFolder: Ventes
+		lineageTag: fa17c354-c788-4e8b-961a-be72e3e4c38f
+
+	measure 'Taux de marge' = DIVIDE ( [Marge], [CA] )
+		formatString: 0.0%
+		displayFolder: Ventes
+		lineageTag: 3c7a2dbe-70a2-4674-a48a-88d965a889e6
+
+	measure 'Quantités vendues' = SUM ( fact_sales[quantity] )
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 405e767f-2377-4eb2-92bb-c1f311bd5989
+
+	measure 'Nb transactions' = COUNTROWS ( fact_sales )
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: 7b55f05f-5f6f-4113-ad0a-81f7d095f77e
+
+	measure 'Panier moyen' = DIVIDE ( [CA], [Nb transactions] )
+		formatString: \$#,0.00
+		displayFolder: Ventes
+		lineageTag: a5e4b3c6-b277-49db-bda0-418ce34d9d63
+
+	measure 'Nb clients' = DISTINCTCOUNT ( fact_sales[customer_id] )
+		formatString: #,0
+		displayFolder: Ventes
+		lineageTag: ac8461f2-11c5-4d82-9074-d1d20b65af1b
+
+	measure 'CA N-1' = CALCULATE ( [CA], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+		formatString: \$#,0
+		displayFolder: Évolution
+		lineageTag: 3e96a611-4561-49d5-b074-ec5f5cd0b035
+
+	measure 'Évolution CA %' =
+			VAR _annees = FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [CA N-1] ) )
+			VAR _ca = CALCULATE ( [CA], _annees )
+			VAR _n1 = CALCULATE ( [CA N-1], _annees )
+			RETURN IF ( NOT ISBLANK ( _n1 ), DIVIDE ( _ca - _n1, _n1 ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Évolution
+		lineageTag: 40d25c33-bad7-4a18-b144-e82ed20eb0b5
+
+	measure 'Marge N-1' = CALCULATE ( [Marge], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+		formatString: \$#,0
+		displayFolder: Évolution
+		lineageTag: 029d7db0-3965-4e6c-aa7c-6cb2e8a49c7b
+
+	measure 'Évolution marge %' =
+			VAR _annees = FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [Marge N-1] ) )
+			VAR _m = CALCULATE ( [Marge], _annees )
+			VAR _n1 = CALCULATE ( [Marge N-1], _annees )
+			RETURN IF ( NOT ISBLANK ( _n1 ), DIVIDE ( _m - _n1, _n1 ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Évolution
+		lineageTag: cbbd651c-2ae5-490f-9197-e046ef1d3ecf
+
+	measure 'CA mois précédent' = CALCULATE ( [CA], DATEADD ( dim_date[date_key], -1, MONTH ) )
+		formatString: \$#,0
+		displayFolder: Évolution
+		lineageTag: f7f31aeb-fbf9-4c9a-826d-57ea3b1a5b46
+
+	measure 'Évolution CA vs mois précédent %' = VAR _m1 = [CA mois précédent] RETURN IF ( NOT ISBLANK ( _m1 ), DIVIDE ( [CA] - _m1, _m1 ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Évolution
+		lineageTag: 23e7fcc6-a071-485f-bc6c-6850a88f0f6f
+
+	measure 'CA cumul annuel' = TOTALYTD ( [CA], dim_date[date_key] )
+		formatString: \$#,0
+		displayFolder: Évolution
+		lineageTag: 30e45a97-3225-487b-850d-bf0ec7ad3bba
+
+	/// CA des magasins qui ont vendu en 1997 et en 1998
+	measure 'CA comparable' = CALCULATE ( [CA], dim_store[is_comparable] = TRUE () )
+		formatString: \$#,0
+		displayFolder: Magasins comparables
+		lineageTag: 1e113e8d-7814-4f8d-a9ac-bc274af0e477
+
+	measure 'CA comparable N-1' = CALCULATE ( [CA comparable], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+		formatString: \$#,0
+		displayFolder: Magasins comparables
+		lineageTag: 93562f8d-01f5-4dd5-8edc-13d877d2222b
+
+	measure 'Évolution CA comparable %' =
+			VAR _annees = FILTER ( VALUES ( dim_date[year] ), NOT ISBLANK ( [CA comparable N-1] ) )
+			VAR _ca = CALCULATE ( [CA comparable], _annees )
+			VAR _n1 = CALCULATE ( [CA comparable N-1], _annees )
+			RETURN IF ( NOT ISBLANK ( _n1 ), DIVIDE ( _ca - _n1, _n1 ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Magasins comparables
+		lineageTag: 0a0cf449-7661-4881-b3af-73a2527eb789
+
+	column sales_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 108b6592-7e84-4c56-a606-a5c38c402f8e
+		summarizeBy: none
+		sourceColumn: sales_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 87406076-b8fd-420a-9119-cd7a8beb41ba
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stock_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6adc799e-cbef-4593-8e7d-1acf11b5313d
+		summarizeBy: none
+		sourceColumn: stock_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 681de968-337b-4a89-b48c-928d30ac2f3c
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dcf52d9f-d4d6-4ef7-a010-8f3eb29388d2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2d944e07-cb7a-4270-9eb1-93d8ebcdc474
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 152a0fed-a29c-437c-8248-7a39e2fc1606
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		isHidden
+		lineageTag: cdc84a85-aa42-47a1-8ffe-6428bb1a07f6
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_cost
+		dataType: double
+		isHidden
+		lineageTag: 2863c25c-9e40-4c03-b91d-5815afd127c4
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue
+		dataType: double
+		isHidden
+		lineageTag: 38dff948-009d-4933-86bc-a187a9025f5b
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost
+		dataType: double
+		isHidden
+		lineageTag: 9c9d504a-b789-4bcd-8c59-f9c04bef0fdf
+		summarizeBy: sum
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		isHidden
+		lineageTag: 22f40fd6-15cd-4106-a178-cdc329915fce
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'maven_market fact_sales' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "maven_market"),
+				    maven_market_fact_sales = Source{[Schema="maven_market",Item="fact_sales"]}[Data]
+				in
+				    maven_market_fact_sales
+
+	annotation PBI_ResultType = Table
+

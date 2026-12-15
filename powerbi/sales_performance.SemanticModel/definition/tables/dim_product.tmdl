@@ -1,0 +1,109 @@
+table dim_product
+	lineageTag: e35d3d07-c744-427d-88c9-4cd4f64758f5
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 531ffb35-9c6b-48bd-b3da-309d542b2aa9
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_brand
+		dataType: string
+		lineageTag: 99d24677-33a8-432c-bd4f-aa52c8fd0c75
+		summarizeBy: none
+		sourceColumn: product_brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 18c17b8c-9269-4478-a544-ba9dc4a02ca6
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_sku
+		dataType: string
+		lineageTag: cf087741-1e6f-4d12-8288-60df4e8c9e1f
+		summarizeBy: none
+		sourceColumn: product_sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_retail_price
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 5029f814-59c1-49d7-a870-e25424d5575c
+		summarizeBy: none
+		sourceColumn: product_retail_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_cost
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 69c9ec22-d9cf-4c4d-a364-e8669bc7fbb7
+		summarizeBy: none
+		sourceColumn: product_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_margin
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: bebd8445-b7f8-4e39-bc9c-90d7e0129340
+		summarizeBy: none
+		sourceColumn: unit_margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_weight
+		dataType: double
+		lineageTag: 3d86b250-5cb5-486c-8ee4-425ef3f1082e
+		summarizeBy: none
+		sourceColumn: product_weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recyclable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f9317b8-b21f-4ee7-9e67-7207de0017c6
+		summarizeBy: none
+		sourceColumn: recyclable
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_fat
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 49162a7b-129b-4e79-8493-7ed8266b8df3
+		summarizeBy: none
+		sourceColumn: low_fat
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'maven_market dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "maven_market"),
+				    maven_market_dim_product = Source{[Schema="maven_market",Item="dim_product"]}[Data]
+				in
+				    maven_market_dim_product
+
+	annotation PBI_ResultType = Table
+

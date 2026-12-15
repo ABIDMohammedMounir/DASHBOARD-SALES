@@ -1,0 +1,104 @@
+table fact_returns
+	lineageTag: 5c5bc5eb-eb8c-4f4b-8850-49eafa85691f
+
+	measure 'Quantités retournées' = SUM ( fact_returns[quantity] )
+		formatString: #,0
+		displayFolder: Retours
+		lineageTag: 9e9dfee0-e3eb-45e7-9dde-e70e66a7cf77
+
+	measure 'Montant retourné' = SUM ( fact_returns[return_amount] )
+		formatString: \$#,0
+		displayFolder: Retours
+		lineageTag: 8404dbca-0394-4282-90c7-3f98fabf2114
+
+	/// Quantités retournées / quantités vendues
+	measure 'Taux de retour' = DIVIDE ( [Quantités retournées], [Quantités vendues] )
+		formatString: 0.00%
+		displayFolder: Retours
+		lineageTag: 40adaad6-b3f6-4b76-8b60-01e45dfb4a78
+
+	column return_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c0c264c-9a33-4ba2-922c-fb2c6475956a
+		summarizeBy: none
+		sourceColumn: return_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 6a4fdc37-0f4a-462b-bc50-a8814735ea18
+		summarizeBy: none
+		sourceColumn: return_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a36ff46-bc73-492c-b198-2f37c4d3c8e5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51970a6f-1172-46a1-a38e-9fd688f68755
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9e13c14e-e453-497e-8779-88847ffcae81
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		isHidden
+		lineageTag: 5b8ec7d5-740c-4c78-9042-0c6fa1fbe8da
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_amount
+		dataType: double
+		isHidden
+		lineageTag: 49364091-47eb-426c-a41e-83bed41d69d9
+		summarizeBy: sum
+		sourceColumn: return_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'maven_market fact_returns' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "maven_market"),
+				    maven_market_fact_returns = Source{[Schema="maven_market",Item="fact_returns"]}[Data]
+				in
+				    maven_market_fact_returns
+
+	annotation PBI_ResultType = Table
+

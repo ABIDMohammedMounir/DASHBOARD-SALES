@@ -1,0 +1,48 @@
+relationship ce9cf977-180d-4544-bc60-3889238eec0b
+	fromColumn: dim_store.region_id
+	toColumn: dim_region.region_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b459f381-9ca8-4c00-9ca3-5f4ffe732154
+	fromColumn: fact_returns.return_date
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4ce045a0-0931-47c4-b185-f8b17b314437
+	fromColumn: fact_returns.product_id
+	toColumn: dim_product.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4fab7a8b-e9c5-43da-ab2d-e1e831e1e9ce
+	fromColumn: fact_returns.store_id
+	toColumn: dim_store.store_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship ca9ce7fb-4cb5-4989-9133-dbaa01edfa8e
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 360d1eb0-3c5a-43be-be10-53ed08aae927
+	fromColumn: fact_sales.transaction_date
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a03fac77-8192-40fe-8241-ce78b4b45208
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship abe2387b-6f57-411f-80d6-d033ec68b84d
+	fromColumn: fact_sales.store_id
+	toColumn: dim_store.store_id
+
+	annotation PBI_IsFromSource = FS
+
